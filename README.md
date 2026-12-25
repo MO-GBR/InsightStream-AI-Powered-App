@@ -6,13 +6,13 @@ InsightStream is a modern AI-driven platform that helps you monitor brand mentio
 
 📦 **Repository:** [https://github.com/MO-GBR/InsightStream-AI-Powered-App](https://github.com/MO-GBR/InsightStream-AI-Powered-App)
 
-![Preview](../my-app/public/InsightStream.png)
+![Preview](./InsightStream.png)
 
 ---
 
 ## 🚀 Overview
 
-![Overview](../my-app/public/App_Screen.jpg)
+![Overview](./App_Screen.jpg)
 
 InsightStream allows users to track keywords across the web (Reddit & RSS sources), analyze public sentiment using AI, and receive actionable insights through visual dashboards and daily voice briefings.
 
@@ -58,7 +58,7 @@ Whether you're a founder, marketer, or indie hacker, InsightStream helps you und
 * Quick way to stay updated without reading dashboards
 
 ### 🎮 Command Palette
-![Command](../my-app/public/Command.jpg)
+![Command](./Command.jpg)
 
 * User can excute the following commands using this command palette
   * Create a new project
