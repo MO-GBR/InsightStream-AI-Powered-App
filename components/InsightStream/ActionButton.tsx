@@ -5,7 +5,7 @@ import React from 'react'
 const ActionButton = async () => {
     const session = await auth();
     return (
-        <div className='flex items-center justify-between px-2 gap-3'>
+        <div className='flex-center gap-2'>
             <div className='border rounded-full' title={session?.user?.name!}>
                 {
                     session?.user?.image

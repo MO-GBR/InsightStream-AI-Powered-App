@@ -9,15 +9,16 @@ export async function POST(request: Request) {
 
         if (typeof projectId !== "string" || !projectId.trim()) {
             return NextResponse.json({ error: "Missing projectId" }, { status: 400 });
-        }
+        };
 
         if (!(file instanceof File)) {
             return NextResponse.json({ error: "Missing file" }, { status: 400 });
-        }
+        };
 
-        const documentId = await ingestDocument(file, projectId);
+        const test = await ingestDocument(file, projectId);
 
-        return NextResponse.json({ documentId }, { status: 200 });
+        // return NextResponse.json({ documentId }, { status: 200 });
+        return NextResponse.json({ file: test, projectId, status: 200 });
     } catch (error) {
         console.error("Error ingesting knowledge document:", error);
         return NextResponse.json({ error: "Failed to ingest document" }, { status: 500 });

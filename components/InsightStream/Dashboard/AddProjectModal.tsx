@@ -9,7 +9,9 @@ import { useState, SubmitEvent } from 'react';
 const AddProjectModal = () => {
     const [ name, setName ] = useState('');
     const [ keyword, setKeyword ] = useState('');
+    const [ description, setDescription ] = useState('');
     const [ brandVoice, setBrandVoice ] = useState('');
+    const [ competitorKeyword, setCompetitorKeyword ] = useState('');
     const [ loading, setLoading ] = useState(false);
 
     const { setCurrentProject } = useProjectStore();
@@ -23,6 +25,8 @@ const AddProjectModal = () => {
                 name,
                 keyword,
                 brandVoice,
+                competitorKeyword,
+                description
             });
 
             const cursorResponse = await fetch('/api/projects/init_cursors', {
@@ -55,7 +59,7 @@ const AddProjectModal = () => {
     return (
         <div className='flex-center'>
             <div className='bg-gray-800 p-5 border-2 border-gray-900 rounded-xl'>
-                <form className='flex flex-col gap-4 w-[300px] max-lg:w-full' onSubmit={handleSubmit}>
+                <form className='create-project-form flex flex-col gap-4 w-[350px] h-[28rem] overflow-y-scroll max-lg:w-full' onSubmit={handleSubmit}>
                     <div className='flex flex-col gap-1'>
                         <label htmlFor="Name" className="mb-3 block font-mono text-[10px] uppercase w-fit tracking-[0.25em] text-white font-bold bg-[#00530e] p-2 rounded-full">
                             01 / Project Name
@@ -83,8 +87,33 @@ const AddProjectModal = () => {
                         />
                     </div>
                     <div className='flex flex-col gap-1'>
+                        <label htmlFor="keyword" className="mb-3 block font-mono text-[10px] uppercase w-fit tracking-[0.25em] text-white font-bold bg-[#00530e] p-2 rounded-full">
+                            03 / Competitor keyword
+                        </label>
+                        <input
+                            type="text"
+                            name="competitor keyword"
+                            placeholder="A competitor brand or project"
+                            value={competitorKeyword}
+                            onChange={e => setCompetitorKeyword(e.target.value)}
+                            className="w-full mb-4 border-b border-white/10 bg-transparent py-4 text-lg text-white outline-none transition-colors placeholder:text-white/20 focus:border-[#0fff37]"
+                        />
+                    </div>
+                    <div className='flex flex-col gap-1'>
                         <label htmlFor="brand voice" className="mb-3 block font-mono text-[10px] uppercase w-fit tracking-[0.25em] text-white font-bold bg-[#00530e] p-2 rounded-full">
-                            03 / Project brand voice
+                            04 / Project Description
+                        </label>
+                        <textarea
+                            name="project description"
+                            placeholder="Descripe your brand and projects"
+                            value={description}
+                            onChange={e => setDescription(e.target.value)}
+                            className="w-full mb-4 border-b border-white/10 bg-transparent py-4 text-lg text-white outline-none transition-colors placeholder:text-white/20 focus:border-[#0fff37]"
+                        />
+                    </div>
+                    <div className='flex flex-col gap-1'>
+                        <label htmlFor="brand voice" className="mb-3 block font-mono text-[10px] uppercase w-fit tracking-[0.25em] text-white font-bold bg-[#00530e] p-2 rounded-full">
+                            05 / Project brand voice
                         </label>
                         <textarea
                             name="brand voice"

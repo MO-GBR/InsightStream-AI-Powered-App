@@ -86,7 +86,7 @@ export const InsightStreamLinks: NavLink[] = [
     { name: "Crisis Shield", href: "/v1/crisis_shield" },
     { name: "Knowledge Vault", href: "/v1/knowledge_vault" },
     { name: "War Room", href: "/v1/war_room" },
-    { name: "Vibe Tracker", href: "/v1/vibe_tracker" },
+    { name: "Vibe Tracker", href: "/v1/vibe_tracker" }
 ];
 
 export const sentimentWords: string[] = [

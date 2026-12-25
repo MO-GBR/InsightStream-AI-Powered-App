@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react'
 import gsap from "gsap"
-import { useProjectStore } from '@/lib/zustand/ProjectStore';
 import { AlertType } from '@/types';
 
 const CrisisCard = ({ mentionsSpike, topKeyword }: AlertType) => {

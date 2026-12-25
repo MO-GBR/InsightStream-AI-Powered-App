@@ -1,22 +1,43 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createBriefing } from "../briefing/createBriefing";
-import { emitEvent } from "../utils/workerUtils";
+import { emitEvent } from "@/lib/events/emit";
 
-export const briefingWorker = async () => {
-    try {
-        const projects = await prisma.project.findMany();
+export const briefingWorker = async (userId: string) => {
+    const projects = await prisma.project.findMany({
+        where: { userId },
+        select: { id: true }
+    });
 
-        for (const project of projects) {
-            const briefing = await createBriefing(project.id);
-
-            await emitEvent('BRIEFING_CREATE', {
-                id: briefing.id,
-                audioUrl: briefing.audioUrl
-            })
+    if(projects.length === 0) {
+        return {
+            message: "No projects found",
+            success: true,
+            processed: 0,
+            failed: 0
         };
-    } catch (error) {
-        console.log('AI Briefing Error', error);
-        throw error;
-    }
+    };
+
+    const results = await Promise.allSettled(
+        projects.map(async (project) => {
+            await emitEvent("BRIEFING_REQUESTED", {
+                projectId: project.id,
+                userId,
+                reason: "SCHEDULED"
+            });
+        })
+    );
+
+    const processed = results.filter(
+        result => result.status === "fulfilled"
+    ).length;
+
+    const failed = results.length - processed;
+
+    return {
+        message: "Audio briefing worker completed",
+        success: failed === 0,
+        processed,
+        failed
+    };
 };

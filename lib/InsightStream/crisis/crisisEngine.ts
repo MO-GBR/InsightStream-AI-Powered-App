@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { CrisisSeverity } from "@/types";
 
 export const detectCrisis = async (projectId: string) => {
     // Time window for crisis detection (e.g., last 24 hours)
@@ -22,7 +23,7 @@ export const detectCrisis = async (projectId: string) => {
         }
     });
 
-    if (analyses.length < 5) return;
+    if (analyses.length < 5) return null;
 
     // Simple crisis detection logic: if we have more than 5 negative mentions in the last 24 hours, we consider it a crisis
     // Signals
@@ -72,10 +73,13 @@ export const detectCrisis = async (projectId: string) => {
 
     score = Math.min(score, 1);
 
-    if (score < 0.5) return null;
+    if (score < 0.5) {
+        console.log("CRISIS NOT DETECTED: Score below threshold");
+        return null;
+    }
 
     // Severity
-    let severity = "LOW";
+    let severity: CrisisSeverity = "LOW";
     if (score > 0.8) severity = "HIGH";
     else if (score > 0.65) severity = "MEDIUM";
 

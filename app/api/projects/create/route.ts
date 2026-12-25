@@ -41,6 +41,7 @@ export async function POST (req: Request) {
         data: {
             name: body.name,
             keyword: body.keyword,
+            description: body.description,
             competitorKeyword: body.competitorKeyword,
             brandVoice: body.brandVoice,
             alertThreshold: body.alertThreshold ?? 20,

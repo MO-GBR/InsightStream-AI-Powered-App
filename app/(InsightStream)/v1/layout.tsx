@@ -1,13 +1,12 @@
 import CommandBar from "@/components/InsightStream/CommandBar";
-import Footer from "@/components/InsightStream/Footer";
-import Navbar from "@/components/InsightStream/Navbar";
 import Sidebar from "@/components/InsightStream/Sidebar"
 import Modal from "@/components/InsightStream/Modal";
 import DashboardBackground from "@/style/DashboardBackground";
 import GradientAnimation from "@/style/GradientAnimation"
 import { SessionProvider } from "next-auth/react";
-
-// grid grid-cols-[15rem_1fr]
+import Header from "@/components/InsightStream/Header";
+import Footer from "@/components/InsightStream/Footer";
+import MobileSidebar from "@/components/InsightStream/MobileSidebar";
 
 export default function DashboardLayout({
 	children,
@@ -16,19 +15,19 @@ export default function DashboardLayout({
 }) {
 	return (
 		<SessionProvider>
-			<div className="flex flex-col">
+			<div className="w-full mb-0">
 				<CommandBar />
-				<div className="flex">
-					<Sidebar />
-					<div className="h-full min-h-screen max-lg:h-fit w-full">
-						<Navbar />
-						<Modal />
-						{children}
+				<main className="flex w-full">
+					<aside>
+						<MobileSidebar />
+						<Sidebar />
+					</aside>
+					<div className="w-full">
+						<Header />
+						<div>{children}</div>
+						<Footer />
 					</div>
-				</div>
-				<GradientAnimation />
-				<DashboardBackground />
-				<Footer />
+				</main>
 			</div>
 		</SessionProvider>
 	)

@@ -5,7 +5,7 @@ import Image from 'next/image'
 import React from 'react'
 import AddProjectModal from './AddProjectModal';
 
-const AddPluse = () => {
+const AddProject = () => {
     const { openModal } = useModalStore();
     const handleOpenModal = () => {
         try {
@@ -23,11 +23,11 @@ const AddPluse = () => {
             <div className='flex-center gap-2'>
                 <Image src='/icons/file-02.svg' width={30} height={30} alt='add-pluse' />
                 <p className='font-bold text-white'>
-                    Add <span className='border p-2 mx-1 rounded-full'>+1</span> Pluse
+                    Add <span className='border p-2 mx-1 rounded-full'>+1</span> Project
                 </p>
             </div>
         </div>
     )
 }
 
-export default AddPluse
+export default AddProject

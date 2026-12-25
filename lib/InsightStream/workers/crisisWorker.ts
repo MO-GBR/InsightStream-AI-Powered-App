@@ -1,29 +1,32 @@
 import { prisma } from "@/lib/prisma";
 import { detectCrisis } from "../crisis/crisisEngine";
-import { emitEvent } from "../utils/workerUtils";
+import { emitEvent } from "@/lib/events/emit";
 
-export const runCrisisWorker = async () => {
-    const projects = await prisma.project.findMany();
+export const crisesDetectionWorker = async (
+    userId: string
+) => {
+    const projects = await prisma.project.findMany({
+        where: { userId },
+        select: { id: true }
+    });
 
-    for (const project of projects) {
-        const payload = await detectCrisis(project.id);
+    const results = await Promise.allSettled(
+        projects.map(project =>
+            emitEvent("CRISIS_SCAN_REQUESTED", {
+                projectId: project.id,
+                userId,
+                reason: "NEW_MENTION"
+            })
+        )
+    );
 
-        if(payload) {
-            const detectedCrisis = await prisma.crisis.create({
-                data: {
-                    projectId: project.id,
-                    severity: payload.severity,
-                    message: payload.message,
-                    score: payload.score,
-                    negativeRate: payload.negativeRate,
-                    crisisRate: payload.crisisRate,
-                    volumeSpike: payload.volumeSpike
-                }
-            });
+    const scheduled = results.filter(
+        result => result.status === "fulfilled"
+    ).length;
 
-            emitEvent('CRISIS_DETECTED', {
-                crisisId: detectedCrisis.id
-            });
-        }
-    }
+    return {
+        success: scheduled === projects.length,
+        scheduled,
+        failed: projects.length - scheduled
+    };
 };

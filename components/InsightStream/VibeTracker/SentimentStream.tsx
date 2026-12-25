@@ -27,7 +27,7 @@ const SentimentStream = () => {
             <div className="space-y-4 text-sm">
                 {
                     posts.map((post, index) => (
-                        <div key={index} className='border-b pb-3'>
+                        <div key={index} className={`${index !== 2 && 'border-b'} pb-3`}>
                             <div className="flex justify-between text-xs text-muted-foreground">
                                 <span>{post.platform}</span>
                                 <span>{post.sentiment}</span>

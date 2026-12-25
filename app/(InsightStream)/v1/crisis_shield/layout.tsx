@@ -13,7 +13,7 @@ export default function CrisisShieldLayout(
     }, [fetchProjects]);
     
     return (
-        <div className="flex flex-col w-full">
+        <div>
             {children}
         </div>
     )

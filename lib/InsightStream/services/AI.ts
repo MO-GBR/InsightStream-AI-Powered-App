@@ -18,35 +18,43 @@ export const AI_GEMINI = new GoogleGenAI({
     apiKey: key
 });
 
-// Function to generate content based on the provided prompt and mode (either 'gemini' or 'puter')
-export const generateContent = async (prompt: string, mode: string) => {
+// Gemini - Generate content (Text)
+export const generateContent_Gemini = async (prompt: string) => {
     try {
-        if(mode === 'gemini') {
-            const response = await AI_GEMINI.models.generateContent({
-                model: 'gemini-3-flash-preview',
-                contents: prompt
-            });
+        const response = await AI_GEMINI.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: prompt
+        });
         
-            return response.text;
-        }
-    
-        if(mode === 'openai') {
-            const response = await AI_OPENAI.chat.completions.create({
-                model: "gpt-4o",
-                messages: [
-                    { role: "system", content: "You are a helpful assistant for brand monitoring and sentiment analysis." },
-                    { role: "user", content: prompt }
-                ]
-            });
-            return response.choices[0].message.content;
-        }
-    
-        if(mode === 'puter') {
-            const response = await puter.ai.chat(prompt);
-            return response;
-        }
+        return response.text;
     } catch (error) {
-        console.error('AI Error:', error);
+        console.error('Error at AI_Gemini', error);
+    }
+};
+
+// Open AI - Generate content (Text)
+export const generateContent_OpenAI = async (prompt: string) => {
+    try {
+        const response = await AI_OPENAI.chat.completions.create({
+            model: "gpt-4o",
+            messages: [
+                { role: "system", content: "You are a helpful assistant for brand monitoring and sentiment analysis." },
+                { role: "user", content: prompt }
+            ]
+        });
+        return response.choices[0].message.content;
+    } catch (error) {
+        console.error('Error at AI_OpenAI', error);
+    }
+};
+
+// Puter AI - Generate content (Text)
+export const generateContent_Puter = async (prompt: string) => {
+    try {
+        const response = await puter.ai.chat(prompt);
+        return response;
+    } catch (error) {
+        console.error('Error at AI_Puter', error);
     }
 };
 

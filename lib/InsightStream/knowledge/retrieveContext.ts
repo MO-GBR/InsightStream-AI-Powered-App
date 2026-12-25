@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { ChunckType } from "@/types";
 
 export const vectorSearch = async ({
     queryEmbedding,

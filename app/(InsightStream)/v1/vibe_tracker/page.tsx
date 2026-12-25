@@ -14,19 +14,19 @@ const VibeTrackerPage = async () => {
     
     return (
         <div className="grid grid-cols-12 gap-6">
-            <div className="col-span-6">
+            <div className="col-span-6 max-lg:col-span-12">
                 <LiveSentimentCard data={projectData.distribution} />
             </div>
-            <div className="col-span-6">
+            <div className="col-span-6 max-lg:col-span-12">
                 <MentionRateCard />
             </div>
             <div className="col-span-12">
                 <SentimentPulseChart />
             </div>
-            <div className="col-span-7">
+            <div className="col-span-7 max-lg:col-span-12">
                 <SentimentStream />
             </div>
-            <div className="col-span-5">
+            <div className="col-span-5 max-lg:col-span-12">
                 <EmotionDistribution />
             </div>
         </div>

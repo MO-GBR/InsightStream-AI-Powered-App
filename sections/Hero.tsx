@@ -24,13 +24,13 @@ const Hero = () => {
             </p>
             <MagneticButton />
             <div className='g-11 rounded-2xl pt-3 p-0.5 w-fit mb-[100px] max-lg:mx-2'>
-                <div className='flex items-center justify-start g-9 p-2 w-fit rounded-tl-2xl gap-3 ml-4 rounded-tr-2xl'>
+                <div className='flex items-center justify-start bg-gray-800 p-2 w-fit rounded-tl-2xl gap-3 ml-4 rounded-tr-2xl'>
                     <div className='dot bg-red-600' />
                     <div className='dot bg-yellow-600' />
                     <div className='dot bg-green-600' />
                 </div>
                 <Image
-                    src="/App_Screen.jpg"
+                    src='/App_Screen.jpg'
                     alt="Hero Image"
                     className="img w-[51vw] max-lg:w-screen rounded-2xl"
                     width={1024}

@@ -1,8 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { generateContent } from "../utils/AI";
+import { generateContent_Gemini } from "../services/AI";
 
 export const generateBriefingText = async (projectId: string) => {
-    console.log('id ...', projectId)
     const mentions = await prisma.mention.findMany({
         where: {
             projectId,
@@ -13,7 +12,7 @@ export const generateBriefingText = async (projectId: string) => {
         orderBy: {
             createdAt: 'desc'
         },
-        take: 50
+        take: 40
     });
 
     const prompt = `
@@ -27,7 +26,7 @@ export const generateBriefingText = async (projectId: string) => {
         4. Recommended actions
     `;
 
-    const response = await generateContent(prompt, 'gemini');
+    const response = await generateContent_Gemini(prompt);
 
     return response?.toString();
 };

@@ -1,7 +1,6 @@
-import AlertsFeed from '@/components/InsightStream/CrisisSheild/AlertsFeed'
-import CrisisShieldHeader from '@/components/InsightStream/CrisisSheild/CrisisShieldHeader'
-import CrisisStatusCard from '@/components/InsightStream/CrisisSheild/CrisisStatusCard'
-import NegativeSentimentChart from '@/components/InsightStream/CrisisSheild/NegativeSentimentChart'
+import AlertsFeed from '@/components/InsightStream/CrisisShield/AlertsFeed';
+import CrisisShieldHeader from '@/components/InsightStream/CrisisShield/CrisisShieldHeader';
+import CrisisStatusCard from '@/components/InsightStream/CrisisShield/CrisisStatusCard';
 import { auth } from '@/lib/auth';
 import { scanRisk } from '@/lib/InsightStream/crisis/riskCrisis';
 import { prisma } from '@/lib/prisma';
@@ -23,13 +22,23 @@ const page = async () => {
     const project = projects.find((item) => item.id === selectedProjectId) ?? projects[0];
     
     const Alert = await scanRisk(project.id);
+    
+    const x = Alert?.currentCount || 0;
+    const y = Alert?.previousCount || 0;
+
+    const activeAlerts = await prisma.crisis.findMany({
+        where: { projectId: project.id }
+    });
+    
     return (
         <div>
             <CrisisShieldHeader />
-            <div className='flex items-center gap-2 w-full max-lg:flex-col'>
-                <CrisisStatusCard risk={Alert.risk} mentionsSpike={Alert.mentionsSpike} message={Alert.message} />
-                <NegativeSentimentChart />
-            </div>
+            <CrisisStatusCard
+                risk={Alert?.risk} 
+                mentionsSpike={Alert?.mentionsSpike} 
+                message={Alert?.message} 
+                mentionsCount={x + y}
+            />
             <AlertsFeed />
         </div>
     )

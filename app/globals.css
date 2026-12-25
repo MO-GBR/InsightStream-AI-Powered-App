@@ -18,17 +18,11 @@
 
 @layer base {
     * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+        @apply m-0 p-0 box-border;
     }
 
     body {
         @apply font-sans overflow-x-hidden;
-    }
-
-    header {
-        @apply bg-transparent fixed w-full z-50;
     }
 }
 
@@ -70,51 +64,7 @@
     }
 
     .g-1 {
-        @apply bg-gradient-to-r from-pink-500 to-yellow-500;
-    }
-
-    .g-2 {
-        @apply bg-gradient-to-r from-green-400 to-blue-500;
-    }
-
-    .g-3 {
-        @apply bg-gradient-to-b from-purple-400 to-pink-500;
-    }
-
-    .g-4 {
-        @apply bg-gradient-to-r from-yellow-400 to-red-500;
-    }
-
-    .g-5 {
-        @apply bg-gradient-to-r from-cyan-400 to-blue-500;
-    }
-
-    .g-6 {
-        @apply bg-gradient-to-r from-indigo-400 to-purple-500;
-    }
-
-    .g-7 {
-        @apply bg-gradient-to-r from-red-400 to-orange-500;
-    }
-
-    .g-8 {
-        @apply bg-gradient-to-r from-teal-400 to-green-500;
-    }
-
-    .g-9 {
-        @apply bg-gradient-to-r from-blue-400 to-indigo-500;
-    }
-
-    .g-10 {
-        @apply bg-gradient-to-r from-pink-400 to-purple-500;
-    }
-
-    .g-11 {
-        @apply bg-gradient-to-b from-gray-900 to-gray-800;
-    }
-
-    .pulse-input {
-        @apply my-3 block p-2 rounded-[15px] w-full border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm;
+        @apply bg-gradient-to-br from-[#005711] via-[#001f05] to-[#000000]
     }
 
     .message-bubble {
@@ -210,6 +160,8 @@
 .summary-card {
     background: rgba(20,20,20,0.7);
     border: 1px solid rgba(255,255,255,0.08);
+
+    z-index: 2;
   
     backdrop-filter: blur(12px);
   
@@ -299,7 +251,8 @@
 }
   
 .chat-window::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: transparent;
+    height: 200px;
     border-radius: 10px;
 }
   
@@ -310,5 +263,46 @@
 }
   
 .chat-window::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.create-project-form::-webkit-scrollbar {
+    width: 10px; /* Width for vertical scrollbars */
+    height: 10px; /* Height for horizontal scrollbars */
+}
+
+.create-project-form::-webkit-scrollbar-track {
+    background: transparent;
+    height: 200px;
+    border-radius: 10px;
+}
+  
+.create-project-form::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+  
+.create-project-form::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.search-window::-webkit-scrollbar {
+    width: 10px; /* Width for vertical scrollbars */
+    height: 10px; /* Height for horizontal scrollbars */
+}
+
+.search-window::-webkit-scrollbar-track {
+    background: transparent;
+    height: 100px;
+    border-radius: 10px;
+}
+  
+.search-window::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+    height: 100px;
+}
+  
+.search-window::-webkit-scrollbar-thumb:hover {
     background: #555;
 }

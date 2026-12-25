@@ -3,7 +3,9 @@
 // import { runCrisisWorker } from "@/lib/InsightStream/workers/crisisWorker";
 // import { runIngestionWorker } from "../lib/InsightStream/workers/ingestionWorker";
 // import { runAIWorker } from "@/lib/InsightStream/workers/AIWorker";
-// import { briefingWorker } from "@/lib/InsightStream/workers/briefingWorker";
+import { fetchRedditPosts } from "@/lib/InsightStream/services/posts/Reddit-Scraper";
+import { briefingWorker } from "@/lib/InsightStream/workers/briefingWorker";
+import { prisma } from "@/lib/prisma";
 
 // // Ingestion = Reddit and RSS feed scraping.
 // runIngestionWorker().then(() => {
@@ -32,6 +34,7 @@
 //     process.exit(1);
 // });
 
+// // Creating an AI summary
 // briefingWorker().then(() => {
 //     console.log('AI worker completed');
 //     process.exit(0);
@@ -40,7 +43,37 @@
 //     process.exit(1);
 // });
 
-//=============== TEST ENVIRONMENT (START) ==================//
+// const tester = async () => {
+//     const scrapingDeliveries = await prisma.eventDelivery.findMany({
+//     where: {
+//         event: {
+//             type: "SCRAPE_REQUESTED"
+//         }
+//     },
+//     include: {
+//         event: {
+//             select: {
+//                 payload: true
+//             }
+//         }
+//     }
+// });
+
+// console.dir(
+//     scrapingDeliveries.map(item => ({
+//         consumer: item.consumer,
+//         status: item.status,
+//         attempts: item.attempts,
+//         lastError: item.lastError,
+//         payload: item.event.payload
+//     })),
+//     { depth: null }
+// );
+// };
+
+// tester(); // Output: { SCRAPE_REQUESTED: 1, MENTION_CREATED: 100 } []
+
+//=============== TEST ENVIRONMENT (End) ==================//
 
 /*
     How to set up cron jobs in vercel

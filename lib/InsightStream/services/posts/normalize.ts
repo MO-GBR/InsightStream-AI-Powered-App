@@ -2,9 +2,9 @@ export function normalizeMention(data: any, source: string) {
     if (source === "reddit") {
         return {
             externalId: data.id,
-            content: `${data.title} ${data.selftext || ""}`,
-            author: data.author?.name || null,
-            url: `https://reddit.com${data.permalink}`
+            content: `${data.title} ${data.selfText || ""}`,
+            author: data.author || null,
+            url: data.link
         };
     }
     if (source === "rss") {

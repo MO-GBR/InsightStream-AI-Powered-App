@@ -1,6 +1,7 @@
 import { runCleanupWorker } from '@/lib/InsightStream/workers/cleanupWorker';
 import { NextResponse } from 'next/server';
 
+// Clean up route
 export async function GET() {
     try {
         await runCleanupWorker();

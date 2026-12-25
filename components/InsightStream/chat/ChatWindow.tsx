@@ -1,8 +1,11 @@
 import { ChatMessage } from '@/types';
 import React from 'react'
-import ChatBlock from './ChatBlock';
+
 import { apiFetcher } from '@/lib/utils/API_Fetcher';
 import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
+import ChatBlock from './ChatBlock';
+import ChatInput from './ChatInput';
 
 const mdResponse = `
 # **AI Response**
@@ -53,11 +56,22 @@ const fakeMessages: ChatMessage[] = [
 const ChatWindow = async () => {
     const cookieStore = await cookies();
     const selectedProjectId = cookieStore.get('currentProjectId')?.value;
+    // const response = await apiFetcher(`/api/knowledge/chat?projectId=${selectedProjectId}`);
 
-    const response = await apiFetcher(`/api/knowledge/chat?projectId=${selectedProjectId}`);
+    const messages = await prisma.conversationMemory.findMany({
+        where: {
+            projectId: selectedProjectId
+        },
+        orderBy: { createdAt: 'asc' },
+        take: 50,
+    });
+
     return (
-        <div className='chat-window max-h-[420px] space-y-4 overflow-y-scroll rounded-xl border p-4'>
-            <ChatBlock messages={response.messages} />
+        <div className='flex-center flex-col w-full'>
+            <div className='overflow-y-scroll h-[70vh] p-4 w-full chat-window'>
+                <ChatBlock messages={messages} />
+            </div>
+            <ChatInput />
         </div>
     )
 }

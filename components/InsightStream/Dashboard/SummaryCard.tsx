@@ -36,7 +36,7 @@ const SummaryCard = async () => {
     }
 
     return (
-        <div className="summary-card max-lg:w-fit">
+        <div className="summary-card max-lg:w-full">
             <h3 className="text-white font-medium mb-4">
                 System Overview
             </h3>
